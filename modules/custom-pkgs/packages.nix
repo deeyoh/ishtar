@@ -1,8 +1,8 @@
 { ... }: {
   perSystem = { pkgs, system, lib, ... }: {
     packages = lib.optionalAttrs (system == "x86_64-linux") {
-      dualboot-repart =
-        pkgs.callPackage  ../../machines/merle/storage/repart.nix {};
+      btrfs-repart =
+        pkgs.callPackage ../nixos/btrfs/repart.pkg.nix {};
     };
   };
 }
