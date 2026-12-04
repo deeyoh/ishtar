@@ -1,13 +1,17 @@
 keys:
-  - &merle_workstation age1fzzl2wlw3p6ngzerxh3nrhn0fyn3anv3mahsstw3cj7ve22nk3pqka84m8
+  - &merle age17vfv5hkx9x6k6lnrvkfs5c0akywrgnwy8j7ve0rvsdw09sx4l9lqfcx60e
   - &gamma_m1 age1jr5y27zkj09qucn09txwaavdajazetd4ezk6xydf0n4l38rztyhqaespy0
   - &ishtar1 age182t47ye2rtkqp62rz24zzf6g2thhq5sfr5lcx7w6659lrfmtt90sstv3pm
   - &ishtar_edge age1jnk43jz3ly3nh46yqrufqh0fnw3d907q6h4a8hcs0melk7gqwgrslj0vgc
 creation_rules:
+  - path_regex: secrets/merle\.yaml$
+    key_groups:
+      - age:
+          - *merle
   - path_regex: secrets/[^/]+\.(yaml|json|env|ini)$
     key_groups:
       - age:
-          - *merle_workstation
+          - *merle
           - *gamma_m1
           - *ishtar1
           - *ishtar_edge
