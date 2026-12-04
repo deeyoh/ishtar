@@ -5,5 +5,4 @@
   "@home" = "/home";
   "@persist" = "/persist";
   "@log" = "/var/log";
-  "@snapshots" = "/.snapshots";
 }
