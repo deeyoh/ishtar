@@ -31,7 +31,7 @@
   nixosEsp = ini.generate "nixos-esp.conf" {
     Partition = {
       Type = "esp";
-      Label =- "nixos-esp";
+      Label = "nixos-esp";
       Format = "vfat";
 
       SizeMinBytes = "2G";
