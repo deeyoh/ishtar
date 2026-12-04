@@ -1,4 +1,4 @@
-{ inputs, ... }:
+{ config, lib, inputs, ... }:
 {
   flake.modules.nixos.merle = { config, pkgs, ... }: {
     imports =
