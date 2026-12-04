@@ -44,6 +44,7 @@
     { device = "/dev/mapper/enc";
       fsType = "btrfs";
       options = [ "subvol=@persist" "compress=zstd" "noatime" ];
+      neededForBoot = true;
     };
 
   fileSystems."/boot" =

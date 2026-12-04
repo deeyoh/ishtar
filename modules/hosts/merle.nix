@@ -35,7 +35,7 @@
     };
 
     sops = {
-      defaultSopsFile = ../../secrets/ishtar-secrets.yaml;
+      defaultSopsFile = ../../secrets/merle.yaml;
       age = {
         keyFile = "/persist/var/lib/sops-nix/key.txt";
         sshKeyPaths = [];
