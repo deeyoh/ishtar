@@ -19,7 +19,7 @@
       options = [ "subvol=@root" "compress=zstd" "noatime" ];
     };
 
-  boot.initrd.luks.devices."enc".device = "/dev/disk/by-uuid/9b737cc4-b8d2-4c2f-95ed-0ab6392e029d";
+  boot.initrd.luks.devices."enc".device = "/dev/disk/by-uuid/6ca101d0-e72f-4419-9de5-82200bdd7c35";
 
   fileSystems."/home" =
     { device = "/dev/mapper/enc";
@@ -48,7 +48,7 @@
     };
 
   fileSystems."/boot" =
-    { device = "/dev/disk/by-uuid/14FC-785B";
+    { device = "/dev/disk/by-uuid/0EA7-9413";
       fsType = "vfat";
       options = [ "fmask=0022" "dmask=0022" ];
     };
