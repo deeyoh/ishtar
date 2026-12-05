@@ -22,7 +22,7 @@ if ! mountpoint -q /persist; then
 fi
 
 for source in \
-  /etc/NetworkManager/systemc-connections \
+  /etc/NetworkManager/system-connections \
   /etc/machine-id \
   /var/lib/NetworkManager/secret_key \
   /var/lib/NetworkManager/seen-bssids \

@@ -57,7 +57,12 @@ in {
           requires = [ "dev-mapper-enc.device" ];
           after = [ "dev-mapper-enc.device" ];
           unitConfig.DefaultDependencies = false;
-          serviceConfig.Type = "oneshot";
+          serviceConfig = {
+            Type = "oneshot";
+            # Keep the dependency satisfied after success: never rerun rollback
+            # merely because another boot transaction requires sysroot.mount.
+            RemainAfterExit = true;
+          };
 
           path = with pkgs; [
             btrfs-progs
@@ -69,6 +74,12 @@ in {
 
           script = ''
             set -euo pipefail
+
+            # Refuse a destructive rerun against the root already used by boot.
+            if mountpoint -q /sysroot; then
+              echo "Refusing rollback: /sysroot is already mounted" >&2
+              exit 1
+            fi
 
             top=/run/root-rollback
             mkdir -p "$top"
