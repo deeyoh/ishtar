@@ -1,11 +1,34 @@
-{ config, lib, inputs, ... }:
-{
+{ config, lib, inputs, ... }: let
+  system ="x86_64-linux";
+  ishtarConfig = config;
+in {
   flake.modules.nixos.merle = { config, pkgs, ... }: {
     imports =
     [
       inputs.sops-nix.nixosModules.sops
       ../../machines/merle/hardware-configuration.nix
+      ishtarConfig.flake.modules.nixos.home-manager
     ];
+
+    environment.systemPackages = with pkgs; [
+      git
+      ghostty.terminfo
+      vim
+    ];
+
+    nix = {
+      gc = {
+        automatic = true;
+        dates = "weekly";
+        options = "--delete-older-than 7d";
+      };
+      settings = {
+        experimental-features = "nix-command flakes";
+        auto-optimise-store = true;
+      };
+    };
+    nixpkgs.hostPlatform = system;
+    nixpkgs.config.allowUnfree = true;
 
     boot = {
       supportedFilesystems = {
@@ -20,7 +43,7 @@
         
         limine = {
           enable = true;
-          efiSupport = true;
+efiSupport = true;
           biosSupport = false;
           maxGenerations = 5;
           enableEditor = false;
@@ -60,7 +83,17 @@
       hashedPasswordFile = config.sops.secrets.dio-password.path;
     };
 
-    system.stateVersion = "26.11";
+    home-manager = {
+      backupFileExtension = "hm-backup";
+      useGlobalPkgs = true;
+      users.dio = {
+        imports = [
+          config.flake.modules.homeManager.neovim
+        ];
+      };
+    };
+
+    system.stateVersion = "26.05";
   };
 
   flake.nixosConfigurations.merle = inputs.nixpkgs.lib.nixosSystem {
