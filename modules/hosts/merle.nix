@@ -88,7 +88,7 @@ efiSupport = true;
       useGlobalPkgs = true;
       users.dio = {
         imports = [
-          config.flake.modules.homeManager.neovim
+          ishtarConfig.flake.modules.homeManager.neovim
         ];
       };
     };
