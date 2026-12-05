@@ -87,6 +87,7 @@ efiSupport = true;
       backupFileExtension = "hm-backup";
       useGlobalPkgs = true;
       users.dio = {
+        home.stateVersion = "26.05";
         imports = [
           ishtarConfig.flake.modules.homeManager.neovim
         ];
