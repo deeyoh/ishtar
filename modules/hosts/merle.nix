@@ -16,6 +16,21 @@ in {
       vim
     ];
 
+    environment.etc = {
+      "NetworkManager/system-connections".source = "/persist/etc/NetworkManager/system-connections";
+      machine-id.source = "/persist/etc/machine-id";
+    };
+
+    systemd.tmpfiles.rules = [
+      "L /var/lib/NetworkManager/secret_key - - - - /persist/var/lib/NetworkManager/secret_key"
+      "L /var/lib/NetworkManager/seen-bssids - - - - /persist/var/lib/NetworkManager/seen-bssids"
+      "L /var/lib/NetworkManager/timestamps - - - - /persist/var/lib/NetworkManager/timestamps"
+    ];
+
+    security.sudo.extraConfig = ''
+      Defaults lecture = never
+    '';
+
     nix = {
       gc = {
         automatic = true;
@@ -31,6 +46,72 @@ in {
     nixpkgs.config.allowUnfree = true;
 
     boot = {
+      initrd.systemd = {
+        enable = true;
+
+        # Destructive: reset only @root, preserving its sibling subvolumes.
+        services.root-rollback = {
+          description = "Reset the Btrfs root subvolume (Darling erasure)";
+          requiredBy = [ "sysroot.mount" ];
+          before = [ "sysroot.mount" ];
+          requires = [ "dev-mapper-enc.device" ];
+          after = [ "dev-mapper-enc.device" ];
+          unitConfig.DefaultDependencies = false;
+          serviceConfig.Type = "oneshot";
+
+          path = with pkgs; [
+            btrfs-progs
+            coreutils
+            gnugrep
+            gnused
+            util-linux
+          ];
+
+          script = ''
+            set -euo pipefail
+
+            top=/run/root-rollback
+            mkdir -p "$top"
+            mount -o subvolid=5 /dev/mapper/enc "$top"
+            trap 'umount "$top"' EXIT
+
+            # Fail before deleting anything if the baseline is unavailable.
+            btrfs subvolume show "$top/@root-blank" >/dev/null
+            btrfs property get -ts "$top/@root-blank" ro |
+              grep -qx 'ro=true'
+            btrfs subvolume show "$top/@root" >/dev/null
+
+            # Prepare a writable replacement before destroying the old root.
+            # A leftover staging subvolume requires manual inspection/recovery.
+            if [ -e "$top/@root-next" ]; then
+              echo "Refusing rollback: @root-next already exists" >&2
+              exit 1
+            fi
+            btrfs subvolume snapshot "$top/@root-blank" "$top/@root-next"
+
+            # Delete nested subvolumes deepest first. Paths are relative to
+            # the Btrfs top level; this assumes names without embedded newlines.
+            btrfs subvolume list -o "$top/@root" |
+              sed 's/^.* path //' |
+              sort -r |
+              while IFS= read -r subvolume; do
+                case "$subvolume" in
+                  @root/*)
+                    btrfs subvolume delete "$top/$subvolume"
+                    ;;
+                  *)
+                    echo "Unexpected subvolume path: $subvolume" >&2
+                    exit 1
+                    ;;
+                esac
+              done
+
+            btrfs subvolume delete "$top/@root"
+            mv "$top/@root-next" "$top/@root"
+          '';
+        };
+      };
+
       supportedFilesystems = {
         btrfs = true;
         zfs = pkgs.lib.mkForce false;
