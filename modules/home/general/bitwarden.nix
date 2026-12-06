@@ -40,6 +40,9 @@ in {
   in {
     home.file.${home_bitwarden_forgejo_public_key_path}.text =
       vars.bw_sshSharedForgejoPubKey;
+
+    home.file.".ssh/ishtar1.pub".text =
+      vars.sshPublicKeyIshtar1User;
     programs.ssh = {
       enable = true;
       enableDefaultConfig = false;
