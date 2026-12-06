@@ -11,6 +11,11 @@
       inputs.nixpkgs.follows = "nixpkgs-darwin";
     };
 
+    niri = {
+      url = "github:sodiboo/niri-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     pi-flake = {
       url = "github:ChauDucToan/pi-flake";
       inputs.nixpkgs.follows = "nixpkgs";

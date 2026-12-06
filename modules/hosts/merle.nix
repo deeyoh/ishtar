@@ -8,6 +8,8 @@ in {
       inputs.sops-nix.nixosModules.sops
       ../../machines/merle/hardware-configuration.nix
       ishtarConfig.flake.modules.nixos.home-manager
+      ishtarConfig.flake.modules.nixos.niri
+      ishtarConfig.flake.modules.nixos.tailscale-non-headless
     ];
 
     environment.systemPackages = with pkgs; [
@@ -21,11 +23,35 @@ in {
       machine-id.source = "/persist/etc/machine-id";
     };
 
-    systemd.tmpfiles.rules = [
-      "L /var/lib/NetworkManager/secret_key - - - - /persist/var/lib/NetworkManager/secret_key"
-      "L /var/lib/NetworkManager/seen-bssids - - - - /persist/var/lib/NetworkManager/seen-bssids"
-      "L /var/lib/NetworkManager/timestamps - - - - /persist/var/lib/NetworkManager/timestamps"
-    ];
+    systemd = {
+      tmpfiles.rules = [
+        "L /var/lib/NetworkManager/secret_key - - - - /persist/var/lib/NetworkManager/secret_key"
+        "L /var/lib/NetworkManager/seen-bssids - - - - /persist/var/lib/NetworkManager/seen-bssids"
+        "L /var/lib/NetworkManager/timestamps - - - - /persist/var/lib/NetworkManager/timestamps"
+      ];
+      defaultUnit = "graphical.target";
+    };
+
+    environment.loginShellInit = ''
+      if [ "$USER" = "dio" ] && [ "$(tty)" = "/dev/tty1" ]; then
+        mkdir -p "$HOME/.local/state"
+
+        {
+          printf '\nTTY1 login hook reached\n'
+          printf 'TTY: %s\n' "$(tty)"
+          command -v uwsm
+          command -v niri
+
+          if uwsm check may-start -v; then
+            printf 'Startup check passed; launching Niri\n'
+            exec uwsm start -F -- /run/current-system/sw/bin/niri
+          else
+            status=$?
+            printf 'Startup check rejected launch: exit %s\n' "$status"
+          fi
+        } >> "$HOME/.local/state/uwsm-start.log" 2>&1
+      fi
+    '';
 
     security.sudo.extraConfig = ''
       Defaults lecture = never
@@ -182,6 +208,12 @@ efiSupport = true;
         home.stateVersion = "26.05";
         imports = [
           ishtarConfig.flake.modules.homeManager.neovim
+          ishtarConfig.flake.modules.homeManager.niri-config
+          ishtarConfig.flake.modules.homeManager.bitwarden
+          ishtarConfig.flake.modules.homeManager.bitwarden-ssh
+          ishtarConfig.flake.modules.homeManager.chrome
+          ishtarConfig.flake.modules.homeManager.ladybird
+          ishtarConfig.flake.modules.homeManager.jujutsu
         ];
       };
     };
