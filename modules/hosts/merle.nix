@@ -1,6 +1,9 @@
 { config, lib, inputs, ... }: let
   system ="x86_64-linux";
   ishtarConfig = config;
+  merleSettings = builtins.fromJSON (
+    builtins.readFile ../../machines/merle/homeSettings.json
+  );
 in {
   flake.modules.nixos.merle = { config, pkgs, ... }: {
     imports =
@@ -206,7 +209,8 @@ efiSupport = true;
       useGlobalPkgs = true;
       users.dio = {
         home.stateVersion = "26.05";
-        ishtarUser.niri.defaultApps = [ "ghostty" "fuzzel" ];
+        ishtarUser.niri.defaultApps = merleSettings.defaultNiriApps or [];
+        ishtarUser.awww.wallpaper = merleSettings.wallpaper or "";
         imports = [
           ishtarConfig.flake.modules.homeManager.neovim
           ishtarConfig.flake.modules.homeManager.niri-config
@@ -218,6 +222,7 @@ efiSupport = true;
           ishtarConfig.flake.modules.homeManager.pi
           ishtarConfig.flake.modules.homeManager.direnv
           ishtarConfig.flake.modules.homeManager.tuxedo
+          ishtarConfig.flake.modules.homeManager.awww
         ];
       };
     };

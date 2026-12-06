@@ -32,6 +32,7 @@
              # STARTUP
             spawn-at-startup = [
               { argv = [ "uwsm" "finalize" ]; }
+              { argv = [ "${config.home.homeDirectory}/.local/bin/start-awww" ]; }
             ];
             hotkey-overlay.skip-at-startup = false;
 
