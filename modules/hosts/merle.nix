@@ -206,6 +206,7 @@ efiSupport = true;
       useGlobalPkgs = true;
       users.dio = {
         home.stateVersion = "26.05";
+        ishtarUser.niri.defaultApps = [ "ghostty" "fuzzel" ];
         imports = [
           ishtarConfig.flake.modules.homeManager.neovim
           ishtarConfig.flake.modules.homeManager.niri-config
