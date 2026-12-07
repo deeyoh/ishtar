@@ -21,6 +21,12 @@ in {
       vim
     ];
 
+    #@NOTE: `NetworkManager` + `machine-id` state is part of initial machine setup (nixpkgs, etc.). 
+    # The expected sequence is to migrate this initial state after adding the darling erasure script
+    # via migration script: `scripts/erasure/core-copy.sh`. Other files / directories other than these
+    # two are not considered to be essential and can be added explicitly, such as it does here:
+    #
+    # REFER TO `systemd.tmpfiles.rules`.
     environment.etc = {
       "NetworkManager/system-connections".source = "/persist/etc/NetworkManager/system-connections";
       machine-id.source = "/persist/etc/machine-id";
@@ -31,8 +37,17 @@ in {
         "L /var/lib/NetworkManager/secret_key - - - - /persist/var/lib/NetworkManager/secret_key"
         "L /var/lib/NetworkManager/seen-bssids - - - - /persist/var/lib/NetworkManager/seen-bssids"
         "L /var/lib/NetworkManager/timestamps - - - - /persist/var/lib/NetworkManager/timestamps"
+
+        "d /persist/var/lib/tailscale 0700 root root -"
+        "L /var/lib/tailscale - - - - /persist/var/lib/tailscale"
       ];
       defaultUnit = "graphical.target";
+
+      services.tailscaled.serviceConfig = {
+        # prevents it from managing /var/lib/tailscale, which has been made into a symlink
+        StateDirectory = lib.mkForce "";
+        ReadWritePaths = [ "/persist/var/lib/tailscale" ];
+      };
     };
 
     environment.loginShellInit = ''
