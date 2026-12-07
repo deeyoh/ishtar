@@ -21,6 +21,12 @@ in {
       vim
     ];
 
+    security.rtkit.enable = true;
+    services.pipewire = {
+      enable = true;
+      pulse.enable = true;
+    };
+
     #@NOTE: `NetworkManager` + `machine-id` state is part of initial machine setup (nixpkgs, etc.). 
     # The expected sequence is to migrate this initial state after adding the darling erasure script
     # via migration script: `scripts/erasure/core-copy.sh`. Other files / directories other than these
