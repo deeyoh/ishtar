@@ -1,5 +1,5 @@
 {
-  flake.modules.homeManager.zsh = { pkgs, ... }: {
+  flake.modules.homeManager.zsh = { pkgs, osConfig, ... }: {
     home.packages = with pkgs; [
       pure-prompt
     ];
@@ -16,14 +16,14 @@
         ignoreDups = true;
       };
 
-      #@TODO: Make this an option so each machine can define its own shell alias
-      #       These should just be shared aliases, while we peform a merge of the 2
-      #       sets to create one per machine
       shellAliases = {
-        rebuild = "sudo darwin-rebuild switch --flake ~/ishtar#gamma";
-        check = "sudo darwin-rebuild check --flake ~/ishtar#gamma";
+        rebuild-switch =  "sudo ${if pkgs.stdenv.isDarwin then "darwin-rebuild" else "nixos-rebuild"} switch --flake ~/ishtar#${osConfig.networking.hostName}";
+        rebuild-check =  "sudo ${if pkgs.stdenv.isDarwin then "darwin-rebuild" else "nixos-rebuild"} check --flake ~/ishtar#${osConfig.networking.hostName}";
         rez = "source ~/.zshrc";
         tx = "tuxedo";
+        jst = "jj st";
+        jlg = "jj log";
+        jcm = "jj commit -m";
       };
 
       initContent = ''

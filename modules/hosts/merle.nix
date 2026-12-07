@@ -215,9 +215,12 @@ efiSupport = true;
     users.users.dio = {
       isNormalUser = true;
       extraGroups = [ "wheel" "networkmanager" ];
+      shell = pkgs.zsh;
 
       hashedPasswordFile = config.sops.secrets.dio-password.path;
     };
+
+    programs.zsh.enable = true;
 
     home-manager = {
       backupFileExtension = "hm-backup";
@@ -238,6 +241,7 @@ efiSupport = true;
           ishtarConfig.flake.modules.homeManager.direnv
           ishtarConfig.flake.modules.homeManager.tuxedo
           ishtarConfig.flake.modules.homeManager.awww
+          ishtarConfig.flake.modules.homeManager.zsh
         ];
       };
     };
