@@ -16,6 +16,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    machtoo = {
+      url = "/home/dio/projects/machtoo";
+      # inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     pi-flake = {
       url = "github:ChauDucToan/pi-flake";
       inputs.nixpkgs.follows = "nixpkgs";

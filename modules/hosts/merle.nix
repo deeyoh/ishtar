@@ -248,6 +248,7 @@ efiSupport = true;
           ishtarConfig.flake.modules.homeManager.tuxedo
           ishtarConfig.flake.modules.homeManager.awww
           ishtarConfig.flake.modules.homeManager.zsh
+          ishtarConfig.flake.modules.homeManager.machtoo
         ];
       };
     };

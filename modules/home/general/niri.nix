@@ -54,10 +54,19 @@
               }
             ];
 
+            window-rules = [
+              {
+                matches = [ { app-id = "com.deeyoh.machtoo"; } ];
+                open-floating = true;
+                focus-ring.enable = false;
+              }
+            ];
+
             # BINDS
             binds = {
               "Mod+T".action.spawn = [ "ghostty" ];
               "Mod+D".action.spawn = [ "fuzzel" ];
+              "Mod+C".action.spawn = [ "machtoo" ];
               "Mod+F".action.maximize-column = {};
               "Mod+Shift+f".action.fullscreen-window = {};
 
