@@ -15,7 +15,9 @@
     };
   };
 
-  flake.modules.homeManager.niri-config = { config, lib, ... }: {
+  flake.modules.homeManager.niri-config = { config, lib, ... }: let
+    mod = "Ctrl+Alt";
+  in {
       options.ishtarUser.niri.defaultApps = lib.mkOption {
         type = lib.types.listOf lib.types.str;
         default = [];
@@ -64,32 +66,32 @@
 
             # BINDS
             binds = {
-              "Mod+T".action.spawn = [ "ghostty" ];
-              "Mod+D".action.spawn = [ "fuzzel" ];
-              "Mod+C".action.spawn = [ "machtoo" ];
-              "Mod+F".action.maximize-column = {};
-              "Mod+Shift+f".action.fullscreen-window = {};
+              "${mod}+T".action.spawn = [ "ghostty" ];
+              "${mod}+D".action.spawn = [ "fuzzel" ];
+              "${mod}+C".action.spawn = [ "machtoo" ];
+              "${mod}+F".action.maximize-column = {};
+              "${mod}+Shift+f".action.fullscreen-window = {};
 
-              "Mod+Q".action.close-window = {};
-              "Mod+O".action.toggle-overview = {};
+              "${mod}+Q".action.close-window = {};
+              "${mod}+O".action.toggle-overview = {};
 
-              "Mod+H".action.focus-column-left = {};
-              "Mod+L".action.focus-column-right = {};
-              "Mod+K".action.focus-window-up = {};
-              "Mod+J".action.focus-window-down = {};
+              "${mod}+H".action.focus-column-left = {};
+              "${mod}+L".action.focus-column-right = {};
+              "${mod}+K".action.focus-window-up = {};
+              "${mod}+J".action.focus-window-down = {};
 
-              "Mod+U".action.focus-workspace-down = {};
-              "Mod+I".action.focus-workspace-up = {};
-              "Mod+Shift+U".action.move-workspace-down = {};
-              "Mod+Shift+I".action.move-workspace-up = {};
+              "${mod}+U".action.focus-workspace-down = {};
+              "${mod}+I".action.focus-workspace-up = {};
+              "${mod}+Shift+U".action.move-workspace-down = {};
+              "${mod}+Shift+I".action.move-workspace-up = {};
 
-              "Mod+Shift+H".action.focus-monitor-left = {};
-              "Mod+Shift+L".action.focus-monitor-right = {};
+              "${mod}+Shift+H".action.focus-monitor-left = {};
+              "${mod}+Shift+L".action.focus-monitor-right = {};
 
-              "Mod+BracketLeft".action.consume-or-expel-window-left = {};
-              "Mod+BracketRight".action.consume-or-expel-window-right = {};
-              "Mod+Minus".action.set-column-width = "-10%";
-              "Mod+Equal".action.set-column-width = "+10%";
+              "${mod}+BracketLeft".action.consume-or-expel-window-left = {};
+              "${mod}+BracketRight".action.consume-or-expel-window-right = {};
+              "${mod}+Minus".action.set-column-width = "-10%";
+              "${mod}+Equal".action.set-column-width = "+10%";
             };
           };
         }
