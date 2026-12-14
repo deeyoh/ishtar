@@ -12,6 +12,7 @@ in
       config.flake.modules.darwin.defi
       config.flake.modules.darwin.tidal
       config.flake.modules.darwin.obsidian
+      config.flake.modules.darwin.anki
     ];
 
     networking.hostName = "gamma";
@@ -50,6 +51,8 @@ in
           config.flake.modules.homeManager.zsh
           config.flake.modules.homeManager.rex
           config.flake.modules.homeManager.tuxedo
+          config.flake.modules.homeManager.obsidian
+          config.flake.modules.homeManager.anki
         ];
       };
     };
