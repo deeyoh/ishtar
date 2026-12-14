@@ -9,10 +9,11 @@ in
       config.flake.modules.darwin.bitwarden
       config.flake.modules.darwin.discord
       config.flake.modules.darwin.tailscale
-      config.flake.modules.darwin.dinky
+      config.flake.modules.darwin.defi
       config.flake.modules.darwin.tidal
     ];
 
+    networking.hostName = "gamma";
     system.primaryUser = "dio";
     system.stateVersion = 6;
     programs.zsh.enable = true;

@@ -429,6 +429,22 @@
         "type": "github"
       }
     },
+    "qeude-tap": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797203123,
+        "narHash": "sha256-h4Av05lftBDWDt0mrEWVK0LimB8Re0cFaYYbXNkRjc8=",
+        "owner": "qeude",
+        "repo": "homebrew-tap",
+        "rev": "edc485097e23878a57cce4bfcb5afcb9446f2492",
+        "type": "github"
+      },
+      "original": {
+        "owner": "qeude",
+        "repo": "homebrew-tap",
+        "type": "github"
+      }
+    },
     "quadlet-nix": {
       "locked": {
         "lastModified": 1793557434,
@@ -477,6 +493,7 @@
         "nixpkgs-darwin": "nixpkgs-darwin",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "pi-flake": "pi-flake",
+        "qeude-tap": "qeude-tap",
         "quadlet-nix": "quadlet-nix",
         "rex": "rex",
         "sops-nix": "sops-nix"

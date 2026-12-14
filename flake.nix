@@ -23,7 +23,6 @@
 
     nix-homebrew = {
       url = "github:zhaofengli/nix-homebrew";
-      inputs.nixpkgs.follows = "nixpkgs-darwin";
     };
 
     homebrew-core = {
@@ -69,6 +68,11 @@
 
     homebrew-mikker = {
       url = "github:mikker/homebrew-tap";
+      flake = false;
+    };
+
+    qeude-tap = {
+      url = "github:qeude/homebrew-tap";
       flake = false;
     };
 

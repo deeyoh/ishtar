@@ -9,5 +9,6 @@
       mutableTaps = false;
     };
     homebrew.enable = true;
+    homebrew.onActivation.cleanup = "uninstall";
   };
 }
