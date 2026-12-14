@@ -11,6 +11,7 @@ in
       config.flake.modules.darwin.tailscale
       config.flake.modules.darwin.defi
       config.flake.modules.darwin.tidal
+      config.flake.modules.darwin.obsidian
     ];
 
     networking.hostName = "gamma";
@@ -32,6 +33,8 @@ in
     home-manager = {
       useGlobalPkgs = true;
       useUserPackages = true;
+
+      backupFileExtension = "hm-backup";
 
       extraSpecialArgs = { inherit inputs; };
       users.dio = {
