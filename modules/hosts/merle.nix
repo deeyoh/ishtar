@@ -13,6 +13,7 @@ in {
       ishtarConfig.flake.modules.nixos.home-manager
       ishtarConfig.flake.modules.nixos.niri
       ishtarConfig.flake.modules.nixos.tailscale-non-headless
+      ishtarConfig.flake.modules.nixos.xremap
     ];
 
     environment.systemPackages = with pkgs; [
