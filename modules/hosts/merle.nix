@@ -14,6 +14,7 @@ in {
       ishtarConfig.flake.modules.nixos.niri
       ishtarConfig.flake.modules.nixos.tailscale-non-headless
       ishtarConfig.flake.modules.nixos.xremap
+      ishtarConfig.flake.modules.nixos.thunar
     ];
 
     environment.systemPackages = with pkgs; [
@@ -250,6 +251,10 @@ efiSupport = true;
           ishtarConfig.flake.modules.homeManager.awww
           ishtarConfig.flake.modules.homeManager.zsh
           ishtarConfig.flake.modules.homeManager.machtoo
+          ishtarConfig.flake.modules.homeManager.ghostty
+          ishtarConfig.flake.modules.homeManager.vicinae
+          ishtarConfig.flake.modules.homeManager.obsidian
+          ishtarConfig.flake.modules.homeManager.anki
         ];
       };
     };

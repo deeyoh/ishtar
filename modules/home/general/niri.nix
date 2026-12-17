@@ -1,8 +1,16 @@
 { inputs, ... }: {
-  flake.modules.nixos.niri = {
+  flake.modules.nixos.niri = { pkgs, ... }: {
     imports = [
       inputs.niri.nixosModules.niri
     ];
+
+    xdg.portal = {
+      enable = true;
+      extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+      config.niri = {
+        "org.freedesktop.impl.portal.FileChooser" = [ "gtk" ];
+      };
+    };
 
     programs.niri.enable = true;
     programs.uwsm = {
@@ -67,7 +75,7 @@
             # BINDS
             binds = {
               "${mod}+T".action.spawn = [ "ghostty" ];
-              "${mod}+D".action.spawn = [ "fuzzel" ];
+              "${mod}+semicolon".action.spawn = [ "vicinae" "toggle" ];
               "${mod}+C".action.spawn = [ "machtoo" ];
               "${mod}+F".action.maximize-column = {};
               "${mod}+Shift+f".action.fullscreen-window = {};

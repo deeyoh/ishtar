@@ -10,6 +10,7 @@
       programs.vicinae = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
         enable = true;
         package = pkgs.vicinae;
+        systemd.enable = true;
         inherit settings;
       };
 
